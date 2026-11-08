@@ -76,5 +76,9 @@ Costs and limits:
   `MemoryPoolTest.CacheHitPreservesLargerCachedBlockCapacity`，随 GPU
   workflow 执行。
 - `clang-format --dry-run --Werror` 通过。
-- 未运行：真实 CUDA 构建与 `ctest`（当前环境没有 nvcc / GPU），因此新增
-  gtest 用例本身未在 GPU 上执行；主机 harness 覆盖的是同一段池逻辑。
+- CUDA 12.2.2 devel 容器内用 `g++ -fsyntax-only` 编译
+  `tests/test_memory_pool.cpp`（含真实 `common.h`、cuBLAS/CUDA 头与
+  GTest）：通过。
+- 未运行：真实 CUDA 全量构建与 `ctest`（容器缺少 fmt/rapidcheck/cutlass
+  依赖，且无 GPU），因此新增 gtest 用例本身未在 GPU 上执行；主机 harness
+  覆盖的是同一段池逻辑。
