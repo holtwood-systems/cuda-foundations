@@ -80,6 +80,27 @@ TEST_F(MemoryPoolTest, CacheHit) {
     MemoryPool::instance().deallocate(ptr2);
 }
 
+TEST_F(MemoryPoolTest, CacheHitPreservesLargerCachedBlockCapacity) {
+    // 8192 字节块进入缓存后，被 1024 字节请求复用。池必须记住该块的
+    // 真实容量；若记成请求大小，块会缩水成 1024，后续 8192 请求无法命中。
+    void* big = MemoryPool::instance().allocate(8192);
+    ASSERT_NE(big, nullptr);
+    MemoryPool::instance().deallocate(big);
+
+    void* small = MemoryPool::instance().allocate(1024);
+    ASSERT_EQ(small, big);
+    MemoryPool::instance().deallocate(small);
+
+    auto stats_after_return = MemoryPool::instance().get_stats();
+    EXPECT_EQ(stats_after_return.cached_size, 8192u);
+
+    const size_t hits_before = stats_after_return.cache_hits;
+    void* big_again = MemoryPool::instance().allocate(8192);
+    EXPECT_EQ(big_again, big);
+    EXPECT_GT(MemoryPool::instance().get_stats().cache_hits, hits_before);
+    MemoryPool::instance().deallocate(big_again);
+}
+
 TEST_F(MemoryPoolTest, CacheMiss) {
     auto stats_before = MemoryPool::instance().get_stats();
 

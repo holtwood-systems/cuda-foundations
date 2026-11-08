@@ -45,7 +45,10 @@ public:
             free_blocks_.erase(it);
             cached_blocks_.erase(ptr);
             stats_.cached_size -= cached_size;
-            allocated_blocks_[ptr] = size;
+            // 记录缓存块的真实容量，而不是本次请求的 size：deallocate()
+            // 按这个值把整块放回 free list。若记成更小的请求 size，大块
+            // 会永久缩水，后续同样大小的请求只能再次 cudaMalloc。
+            allocated_blocks_[ptr] = cached_size;
             stats_.cache_hits++;
             return ptr;
         }

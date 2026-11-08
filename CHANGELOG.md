@@ -6,6 +6,9 @@ The repository keeps a lightweight changelog focused on release-level milestones
 
 ### Fixed
 
+- MemoryPool 在复用缓存块时把本次请求大小写进 `allocated_blocks_`，导致大块
+  被小块请求用过一次后永久缩水、`cached_size` 记账失真。现改为记录缓存块
+  的真实容量，并新增 `CacheHitPreservesLargerCachedBlockCapacity` 回归用例。
 - CI CUDA smoke job pins CMake 3.28.3 so CUDA 12.2 C++20 targets can be generated; Ubuntu 22.04's CMake 3.22 did not know the required `CUDA20` compile flag.
 - CI docs job now installs from `docs/package-lock.json`, runs the existing VitePress `build` script, and verifies the actual `docs/.vitepress/dist` artifact tree.
 - Apply the repository's pinned clang-format, cmake-format, and markdownlint hooks so pre-commit is a read-only gate instead of rewriting files in CI.
@@ -17,6 +20,8 @@ The repository keeps a lightweight changelog focused on release-level milestones
 - CODE_OF_CONDUCT enforcement contact: the retired personal-domain email is replaced with the maintainer's GitHub profile, so the reporting channel stays verifiable after the account rename.
 
 ### Changed
+- `cuda-build-smoke` 在 `ctest -N` 之后实际执行 `LoggerTest.*` 与
+  `ConfigTest.*` 两组纯主机用例，CPU CI 不再只是“编译 + 列出测试”。
 - README 标题与仓名对齐为 `cuda-foundations`
 - 教学品牌 `CUDA Kernel Academy` 全量并入仓名 `cuda-foundations`：站点标题与 OG/Twitter 元数据、分享图、404 页、文档正文、源码头、示例与 CI 配置统一改名；`LICENSE` 版权行与 README 引用块同步。移除 README / README.zh-CN / ROADMAP 中的品牌声明行，`examples` 的 CMake project 名改为 `cuda_foundations_examples`
 - 中文 README 补齐 IN/OUT；`02-tensorcraft-core` 标明历史模块名而非独立产品

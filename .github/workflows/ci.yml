@@ -101,6 +101,18 @@ jobs:
       - name: List tests (run requires a GPU)
         run: ctest --test-dir build/ci -N
 
+      - name: Run host-only tests
+        # 完整 ctest 需要 GPU；Logger/Config 是纯主机代码，放在这里执行，
+        # 避免 CPU job 退化成“只编译、不运行任何测试”。
+        # gtest 对匹配不到任何用例的 filter 仍返回 0，必须显式断言 ran > 0，
+        # 否则 suite 重命名会让这一步悄悄变成空跑。
+        run: |
+          output=$(./build/ci/bin/mini_inference_tests --gtest_filter='LoggerTest.*:ConfigTest.*')
+          printf '%s\n' "$output"
+          ran=$(printf '%s\n' "$output" | sed -n 's/.*\[==========\] \([0-9]\+\) tests\? from .*/\1/p' | head -1)
+          test -n "$ran"
+          test "$ran" -gt 0
+
   cmake-presets:
     name: CMake Preset Sanity
     runs-on: ubuntu-latest
