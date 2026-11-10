@@ -10,6 +10,22 @@ Advanced CUDA / HPC tutorial module focusing on complex operator organization, G
 
 Completion of `01-sgemm-tutorial` and `02-tensorcraft-core` is recommended.
 
+## Important note
+
+`src/07_cuda13_features/` currently contains **teaching-oriented placeholder /
+compatibility implementations** that demonstrate interfaces, organization and
+experiment directions; they must **not** be read as complete production-grade
+Hopper / Blackwell implementations.
+
+In particular:
+
+- TMA
+- Thread Block Clusters
+- FP8 GEMM
+
+These are better treated as learning entry points and a base for future work
+than as full wrappers of the real hardware features.
+
 ## Contents
 
 - GEMM optimization path (Naive → Pipeline)

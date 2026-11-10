@@ -1,6 +1,10 @@
 # 高级技术展示
 
-本文档展示 cuda-foundations 中的前沿技术实现，包括 FlashAttention、CUDA 12/13 新特性、量化技术以及高级卷积算法。
+本文档展示 cuda-foundations 中的前沿技术，包括 FlashAttention、CUDA 12/13 新特性、量化技术以及高级卷积算法。
+
+::: warning 实现状态分级
+本页内容分两类：**仓内真实实现**（FlashAttention `03-hpc-advanced/src/05_attention/`、RoPE `rope.cu`、PTX `mma.sync` GEMM 等）与**占位/回退实现**（`src/07_cuda13_features/` 的 TMA、Thread Block Clusters、FP8 GEMM 为教学占位，源码自述 placeholder；`conv_winograd.cu` 当前回退到 implicit GEMM）。文中 TMA/Cluster/FP8 代码块展示的是真实 API 用法，不对应仓内占位实现；真实 TMA/FP8 需 sm_90a+，超出当前验证硬件（sm_86/sm_89）。逐项状态以 `docs/zh/modules/03-hpc.md`「重要说明」为准。
+:::
 
 ## FlashAttention 算法
 
@@ -452,11 +456,11 @@ __global__ void rope_kernel(
 
 本文档展示了 cuda-foundations 中的前沿技术：
 
-1. **FlashAttention**：O(N) 内存的注意力计算
-2. **TMA**：Hopper 异步内存传输
-3. **Thread Block Clusters**：跨 block 协作
-4. **FP8**：新一代量化格式
-5. **Winograd**：高效卷积算法
-6. **RoPE**：旋转位置编码
+1. **FlashAttention**：O(N) 内存的注意力计算（仓内实现，`05_attention/`）
+2. **TMA**：Hopper 异步内存传输（教学占位实现）
+3. **Thread Block Clusters**：跨 block 协作（教学占位实现）
+4. **FP8**：新一代量化格式（教学占位实现）
+5. **Winograd**：高效卷积算法（当前回退到 implicit GEMM）
+6. **RoPE**：旋转位置编码（仓内实现，`rope.cu`）
 
 这些技术代表了 CUDA kernel 优化的前沿方向，值得深入学习和实践。

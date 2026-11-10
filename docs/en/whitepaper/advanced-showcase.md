@@ -1,6 +1,10 @@
 # Advanced Technology Showcase
 
-This document showcases cutting-edge technology implementations in cuda-foundations, including FlashAttention, CUDA 12/13 features, quantization techniques, and advanced convolution algorithms.
+This document showcases cutting-edge techniques in cuda-foundations, including FlashAttention, CUDA 12/13 features, quantization techniques, and advanced convolution algorithms.
+
+::: warning Implementation status
+This page mixes two kinds of content: **real in-repo implementations** (FlashAttention in `03-hpc-advanced/src/05_attention/`, RoPE in `rope.cu`, PTX `mma.sync` GEMM, etc.) and **placeholder / fallback implementations** (TMA, Thread Block Clusters and FP8 GEMM under `src/07_cuda13_features/` are teaching placeholders — the sources say so themselves; `conv_winograd.cu` currently falls back to implicit GEMM). The TMA/Cluster/FP8 code blocks below show the real APIs for teaching purposes and do not correspond to the in-repo placeholders; real TMA/FP8 requires sm_90a+, beyond the verified hardware (sm_86/sm_89). Per-item status follows `docs/en/modules/03-hpc.md` "Important note".
+:::
 
 ## FlashAttention Algorithm
 
@@ -242,11 +246,11 @@ __global__ void rope_kernel(
 
 This document showcases cutting-edge technologies in cuda-foundations:
 
-1. **FlashAttention**: O(N) memory attention computation
-2. **TMA**: Hopper asynchronous memory transfer
-3. **Thread Block Clusters**: Cross-block cooperation
-4. **FP8**: Next-generation quantization format
-5. **Winograd**: Efficient convolution algorithm
-6. **RoPE**: Rotary position encoding
+1. **FlashAttention**: O(N) memory attention computation (in-repo, `05_attention/`)
+2. **TMA**: Hopper asynchronous memory transfer (teaching placeholder)
+3. **Thread Block Clusters**: Cross-block cooperation (teaching placeholder)
+4. **FP8**: Next-generation quantization format (teaching placeholder)
+5. **Winograd**: Efficient convolution algorithm (currently falls back to implicit GEMM)
+6. **RoPE**: Rotary position encoding (in-repo, `rope.cu`)
 
 These technologies represent the frontier of CUDA kernel optimization, worthy of in-depth study and practice.
