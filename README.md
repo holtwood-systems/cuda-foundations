@@ -1,141 +1,44 @@
 # cuda-foundations
 
-> GitHub repository: [`cuda-foundations`](https://github.com/holtwood-systems/cuda-foundations)
->
-> 📚 Portfolio map: <https://github.com/holtwood-systems/portfolio>
+[English](README.md) | [简体中文](README.zh-CN.md)
 
-<p align="center">
-  <strong>Systematic CUDA kernel engineering from SGEMM fundamentals to reusable inference components</strong><br>
-  <strong>从 SGEMM 基础到可复用推理组件的系统性 CUDA 算子工程学习路径</strong>
-</p>
+cuda-foundations is a teaching repository for CUDA kernel engineering. It starts with a correct SGEMM, optimizes the same kernel step by step, and then reuses those ideas in a small operator library and inference-oriented examples.
 
-<p align="center">
-  <a href="https://github.com/holtwood-systems/cuda-foundations/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/holtwood-systems/cuda-foundations/ci.yml?style=flat-square&logo=github&label=CI" alt="CI"></a>
-  <a href="https://holtwood-systems.github.io/cuda-foundations/"><img src="https://img.shields.io/github/actions/workflow/status/holtwood-systems/cuda-foundations/pages.yml?branch=master&style=flat-square&logo=githubpages&logoColor=white&label=Pages" alt="Pages"></a>
-  <a href="https://github.com/holtwood-systems/cuda-foundations/releases"><img src="https://img.shields.io/github/v/release/holtwood-systems/cuda-foundations?style=flat-square&logo=github" alt="Release"></a>
-  <img src="https://img.shields.io/badge/CUDA-12.x-76B900?style=flat-square&logo=nvidia" alt="CUDA">
-  <img src="https://img.shields.io/badge/C++-17%2F20-00599C?style=flat-square&logo=cplusplus" alt="C++">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="License"></a>
-</p>
+The repository is **stable**: the four modules are complete and only correctness fixes or teaching refinements are expected. On the recorded test machine (RTX 3060 Laptop, sm_86, CUDA 12.0, 2026-08-23), `ctest --preset default` passed 261/261 tests.
 
-<p align="center">
-  <a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a>
-</p>
+## What is inside
 
-<div class="showcase-hero">
-  <p class="showcase-kicker">A repository for people who want to understand how CUDA kernels evolve from a first correct GEMM into reusable kernels, advanced optimization experiments, and lightweight inference plumbing.</p>
-  <div class="showcase-cta">
-    <a href="https://holtwood-systems.github.io/cuda-foundations/">Visit GitHub Pages</a>
-    <a href="docs/en/index.md">Read the docs</a>
-    <a href="01-sgemm-tutorial/README.md">Start with module 01</a>
-  </div>
-</div>
+| Module | Focus |
+|--------|-------|
+| [01-sgemm-tutorial](01-sgemm-tutorial/README.md) | The main SGEMM optimization ladder |
+| [02-tensorcraft-core](02-tensorcraft-core/README.md) | A compact header-only operator library layout |
+| [03-hpc-advanced](03-hpc-advanced/README.md) | Advanced CUDA/HPC experiments and teaching kernels |
+| [04-inference-engine](04-inference-engine/README.md) | A small inference-system preview built from the earlier pieces |
 
-<div class="showcase-metrics">
-  <div><strong>4</strong><span>core modules</span></div>
-  <div><strong>2</strong><span>build systems</span></div>
-  <div><strong>1</strong><span>root changelog</span></div>
-</div>
+Module 01 is the core of the repository:
 
-## Why this repo exists
-
-Most CUDA learning material is either too small to feel like engineering or too large to understand end to end. cuda-foundations sits in the middle:
-
-- **module 01** teaches the optimization ladder directly on SGEMM
-- **module 02** turns those ideas into a reusable kernel library shape
-- **module 03** explores more advanced CUDA and HPC patterns
-- **module 04** shows how kernels, memory, streams, and configuration fit into a small inference-oriented system
-
-## Repository status
-
-Teaching repository, status **stable** (correctness fixes and teaching
-refinements only; no new modules). The four modules are complete. On the
-2026-08-23 test machine (RTX 3060 Laptop, sm_86, CUDA 12.0),
-`ctest --preset default` reported **261/261 passed**. No new modules
-will be added here. Follow-up
-work lives in [LEARNING_PATH.md](https://github.com/holtwood-systems/portfolio/blob/master/LEARNING_PATH.md) (e.g. `tiny-llm`
-and `paged-serving`).
-
-## Core highlights at a glance
-
-| Dimension | What is here |
-| --- | --- |
-| **A single 5-step GEMM optimization ladder** | naive → tiled → bank-conflict-free → double buffering → WMMA Tensor Core; each step is an independent kernel file you can build and verify on its own |
-| **Correctness first** | every optimization step carries GoogleTest invariant checks plus a cuBLAS-referenced benchmark; 261/261 tests pass on the recorded test machine |
-| **From kernels to an operator library** | module 02 shows the header-only library shape (gemm / attention / softmax / warp reduction / memory pool) |
-| **Engineering finish** | root CMake preset graph + standalone Makefile, CI (CPU-safe checks), pre-commit, VitePress docs site |
-| **Where it leads** | this repo lays the foundation (GEMM / memory hierarchy / optimization methodology) → [cuflash](https://github.com/holtwood-systems/cuflash) goes deep on FlashAttention → [tiny-llm](https://github.com/holtwood-systems/tiny-llm) / [paged-serving](https://github.com/holtwood-systems/paged-serving) assemble the runtime and serving layers |
-
-## Consolidation boundary
-
-cuda-foundations is the maintained successor for the overlapping learning paths that previously lived in `sgemm-optimization`, `modern-ai-kernels`, `hpc-ai-optimization-lab`, and `mini-inference-engine`. Useful implementations and verification now live in the matching modules; the duplicate repositories have been retired instead of remaining as parallel maintenance surfaces.
-
-The former `llm-speed` GEMM learning path is covered here, while the maintained deep FlashAttention implementation lives in [`cuflash`](https://github.com/holtwood-systems/cuflash). The repository intentionally keeps only one implementation per teaching role instead of importing every historical variant.
-
-## Scope（IN / OUT）
-
-**IN（本仓库负责）**：
-
-- CUDA 编程模型与 kernel 编写（线程/块/共享内存/同步）
-- GEMM 优化阶梯（naive → tiled → bank-conflict-free → double buffering → WMMA）
-- 算子库设计（header-only 布局、operator surface）
-- profiling 与性能分析方法
-
-**OUT（明确不做，见对应仓库）**：
-
-- 生产级推理运行时（模型加载/采样/生成）→ [tiny-llm](https://github.com/holtwood-systems/tiny-llm)
-- 完整 FlashAttention 前后向与优化 → [cuflash](https://github.com/holtwood-systems/cuflash)
-- Serving / 分页 KV / continuous batching → [paged-serving](https://github.com/holtwood-systems/paged-serving)
-- 本仓库 [04-inference-engine](04-inference-engine/README.md) 为**教学预览**，非独立作品
-- 本仓库 [03-hpc-advanced](03-hpc-advanced/README.md) 的 FlashAttention 核是教学简化版，权威实现见 cuflash
-
-## Project map
-
-| Module | What you learn | Build path |
-| --- | --- | --- |
-| [01-sgemm-tutorial](01-sgemm-tutorial/README.md) | tiled SGEMM, bank conflicts, double buffering, WMMA | root CMake + optional `Makefile` |
-| [02-tensorcraft-core](02-tensorcraft-core/README.md) | reusable kernel APIs, header-only layout, operator surface（历史模块名 TensorCraft，不是独立产品） | root/module CMake |
-| [03-hpc-advanced](03-hpc-advanced/README.md) | advanced optimization topics, experiments, CUDA 12+ features（内含教学用 FA 简化核） | root/module CMake |
-| [04-inference-engine](04-inference-engine/README.md)（教学预览） | tensor plumbing, memory pools, streams, lightweight inference flow | root/module CMake |
-
-### Module 01: the GEMM optimization ladder
-
-The five kernels in module 01 are the core narrative of this repo — one computation,
-rewritten five times, each step fixing one bottleneck of the previous one:
-
-```
-naive_sgemm               one output per thread, direct global reads
-    │  bottleneck: global memory re-read O(K) times
-    ▼  +shared memory tiling
-tiled_sgemm               BLOCK-sized tile staged in shared memory, global reads drop to O(K/BLOCK)
-    │  bottleneck: shared memory bank conflicts
-    ▼  +swizzle / padding
-bank_conflict_free_sgemm  reordered access pattern, conflicts removed
-    │  bottleneck: loads and compute run serially
-    ▼  +double buffering
-double_buffer_sgemm       prefetch of the next tile overlaps compute of the current one
-    │  bottleneck: FMA throughput ceiling
-    ▼  +WMMA fragments
-tensor_core_sgemm         16x16x16 WMMA fragments, FP32 accumulation
-    │  reference ceiling
-    ▼
-cuBLAS benchmark          benchmark.cuh measures the distance to cuBLAS at every step
+```text
+naive SGEMM
+  → shared-memory tiling
+  → bank-conflict-free layout
+  → double buffering
+  → WMMA Tensor Core
+  → cuBLAS comparison
 ```
 
-For the interview-question mapping of each step, see the
-[Chinese README](README.zh-CN.md#面试考点映射).
+Each step is a separate kernel with correctness checks and a benchmark. The point is not to beat cuBLAS; it is to understand what each optimization changes and why.
 
-## Start here
+## Scope
 
-| If you want to... | Go to... |
-| --- | --- |
-| understand CUDA optimization from first principles | [01-sgemm-tutorial](01-sgemm-tutorial/README.md) |
-| inspect a reusable kernel library layout | [02-tensorcraft-core](02-tensorcraft-core/README.md) |
-| study advanced CUDA/HPC experiments | [03-hpc-advanced](03-hpc-advanced/README.md) |
-| see kernels embedded in a tiny system | [04-inference-engine](04-inference-engine/README.md) |
-| understand how to build, verify, and contribute | [docs/en/index.md](docs/en/index.md) |
+This repository covers CUDA programming fundamentals, memory hierarchy, SGEMM optimization, operator-library organization, and measurement methodology.
 
-For the repository sequence from CUDA fundamentals to LLM serving, see the Chinese [AI Infra beginner learning path](https://github.com/holtwood-systems/portfolio/blob/master/LEARNING_PATH.md). It also records the shared optimization and invariant-testing method used across the five retained projects.
+It intentionally does not try to be:
+
+- a production inference runtime — see [tiny-llm](https://github.com/holtwood-systems/tiny-llm)
+- a deep FlashAttention implementation — see [cuflash](https://github.com/holtwood-systems/cuflash)
+- a serving system — see [paged-serving](https://github.com/holtwood-systems/paged-serving)
+
+The FlashAttention kernel in module 03 is a teaching simplification. The maintained deep implementation is in `cuflash`.
 
 ## Quick start
 
@@ -149,7 +52,7 @@ cmake --build --preset default
 ctest --preset default
 ```
 
-For the standalone tutorial:
+The first module can also be built standalone:
 
 ```bash
 cd 01-sgemm-tutorial
@@ -157,29 +60,20 @@ make GPU_ARCH=sm_86
 make test
 ```
 
-## Build reality
-
-- the root CMake graph covers `01-sgemm-tutorial`, `02-tensorcraft-core`, `03-hpc-advanced`, `04-inference-engine`, `common`, and `examples`
-- the `01-sgemm-tutorial/Makefile` remains available for quick standalone runs, but tests and CI use the root CMake graph
-- GitHub Actions only runs CPU-safe checks
-- real CUDA build and runtime validation should happen on a local GPU machine
+The root CMake graph covers all four modules, `common/`, and `examples/`. GitHub Actions only runs CPU-safe checks; real CUDA validation needs a local NVIDIA GPU.
 
 ## Documentation
 
-- [Documentation index](docs/en/index.md)
+- [English documentation](docs/en/index.md)
+- [中文文档](docs/zh/index.md)
 - [Getting started](docs/en/guides/getting-started.md)
 - [Development workflow](docs/en/guides/workflow.md)
-- [Coding style](docs/en/reference/coding-style.md)
-- [Troubleshooting](docs/en/reference/troubleshooting.md)
 - [Changelog](CHANGELOG.md)
-- [中文文档首页](docs/zh/index.md)
-- [Contributing](CONTRIBUTING.md)
-- 📖 [技术文档站](https://holtwood-systems.github.io/cuda-foundations/) 由 VitePress 驱动，支持 NVIDIA 风格深色主题、交互式图表和学术论文引用。
 
 ## Requirements
 
 | Component | Minimum | Recommended |
-| --- | --- | --- |
+|-----------|---------|-------------|
 | CUDA Toolkit | 12.0 | 12.x |
 | CMake | 3.20 | 3.24+ |
 | Compiler | GCC 9 / Clang 10 | GCC 11+ |
@@ -190,20 +84,7 @@ make test
 - [CUDA C++ Programming Guide](https://docs.nvidia.com/cuda/cuda-c-programming-guide/)
 - [CUTLASS](https://github.com/NVIDIA/cutlass)
 - [Simon Boehm's GEMM Tutorial](https://siboehm.com/articles/22/CUDA-MMM)
-- [NVIDIA Developer Blog](https://developer.nvidia.com/blog/)
-
-## Citation
-
-```text
-@misc{cuda-foundations,
-  author = {cuda-foundations Contributors},
-  title = {cuda-foundations},
-  year = {2026},
-  publisher = {GitHub},
-  url = {https://github.com/holtwood-systems/cuda-foundations}
-}
-```
 
 ## License
 
-MIT
+[MIT](LICENSE)
