@@ -10,6 +10,7 @@ Status: implemented
 
 校验合并为单脚本、零依赖的 scripts/verify-notes.mjs，检查规则不变，存量笔记原样通过。删除归档 CLI、封印校验、锚点体检与 manifest，归档改为手工 git mv 的冻结惯例，skill 文档同步减薄。决策母版在 portfolio 仓同名笔记（2026-12-20），本仓按母版字节级复制 verify-notes.mjs 与 write-notes-like-deepseek skill。
 同时删除根目录 honkit/gitbook 时代遗留且无消费者的 package-lock.json；docs/ 的独立 lock 不受影响。
+docs/tests/repo-simplification.test.mjs 的已交付工具断言同步改认 verify-notes.mjs，避免继续要求旧 TS 门禁。
 
 ## Alternatives considered
 

@@ -86,10 +86,7 @@ test('agent guidance points to shipped local decision-note tooling', async () =>
   }
   assert.match(guidance, /npm run verify-notes/)
   const config = JSON.parse(await readFile(path.join(repoRoot, 'package.json'), 'utf8'))
-  for (const script of [
-    'verify-agent-note-tree.ts', 'verify-agent-note-format.ts',
-    'verify-archived-agent-notes.ts', 'test-agent-note-archive.ts'
-  ]) {
+  for (const script of ['verify-notes.mjs']) {
     assert.ok(config.scripts['verify-notes'].includes(script), `Missing notes gate: ${script}`)
     assert.ok(existsSync(path.join(repoRoot, 'scripts', script)), `Unshipped notes gate: ${script}`)
   }
