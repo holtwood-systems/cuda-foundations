@@ -45,7 +45,8 @@ set(CMAKE_CUDA_STANDARD_REQUIRED ON)
 # CUDA Configuration
 # =============================================================================
 
-# Default CUDA architectures (Volta to Hopper). CMake pre-defines
+# Default CUDA architectures. CUDA 13 starts at Turing; CUDA 12 fallback retains Volta.
+# CMake pre-defines
 # CMAKE_CUDA_ARCHITECTURES to the toolkit's legacy default (compute_52) during
 # project() language detection, so a plain `cmake -S . -B <dir>` without a
 # preset would otherwise build un-runnable sm_52 code and break the WMMA-based
@@ -54,9 +55,15 @@ if(NOT DEFINED CMAKE_CUDA_ARCHITECTURES OR CMAKE_CUDA_ARCHITECTURES STREQUAL
                                            "52")
   # FORCE: the toolkit default is already cached by project() during language
   # detection, and a plain set(... CACHE ...) would silently keep the old value.
+  if(CMAKE_CUDA_COMPILER_VERSION VERSION_GREATER_EQUAL "13.0")
+    set(_cuda_foundations_default_archs "75;80;86")
+  else()
+    set(_cuda_foundations_default_archs "70;75;80;86")
+  endif()
   set(CMAKE_CUDA_ARCHITECTURES
-      "70;75;80;86"
+      "${_cuda_foundations_default_archs}"
       CACHE STRING "CUDA architectures" FORCE)
+  unset(_cuda_foundations_default_archs)
 endif()
 
 # CUDA compile options

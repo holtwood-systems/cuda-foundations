@@ -505,7 +505,8 @@ int main(int argc, char** argv) {
 
     int device_count = 0;
     cudaError_t device_err = cudaGetDeviceCount(&device_count);
-    if (device_err == cudaSuccess && device_count > 0) {
+    if (!GTEST_FLAG_GET(list_tests) && device_err == cudaSuccess &&
+        device_count > 0) {
         // Print GPU info only when a device is available; on CPU-only CI
         // host-only tests can still run and GPU tests skip with a clear reason.
         printGPUInfo();

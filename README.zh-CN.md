@@ -4,7 +4,7 @@
 
 cuda-foundations 是一个 CUDA 算子工程教学仓库。它从第一个正确的 SGEMM 开始，围绕同一个 kernel 逐级优化，再把这些方法带进小型算子库和推理系统示例。
 
-仓库状态为 **stable**：四个模块已经完成，后续只做正确性修复和教学打磨。2026-08-23 在 RTX 3060 Laptop（sm_86、CUDA 12.0）上运行 `ctest --preset default`，结果为 261/261 通过。
+仓库状态为 **stable**：四个模块已经完成，后续只做正确性修复和教学打磨。2026-08-23 在 RTX 3060 Laptop（sm_86、CUDA 12.0）上运行 `ctest --preset default`，结果为 261/261 通过。2026-12-22 在 RTX 5070 Ti（sm_120、CUDA 13.3）本地 lane 运行 CTest，结果为 262/262 通过。
 
 ## 内容
 
@@ -74,10 +74,12 @@ make test
 
 | 组件 | 最低版本 | 推荐版本 |
 |------|----------|----------|
-| CUDA Toolkit | 12.0 | 12.x |
+| CUDA Toolkit | 12.0 | 12.x / 13.x |
 | CMake | 3.20 | 3.24+ |
 | 编译器 | GCC 9 / Clang 10 | GCC 11+ |
-| GPU | Volta (sm_70) | Ampere / Ada / Hopper |
+| GPU | Volta (sm_70) | Ampere / Ada / Hopper / Blackwell |
+
+CUDA 13 已移除 Volta 及更早架构的离线编译。Volta 构建保留为 CUDA 12.x 路径，需要显式使用 `volta` preset；CUDA 13 默认 preset 从 Turing（sm_75）开始。
 
 ## 参考资料
 

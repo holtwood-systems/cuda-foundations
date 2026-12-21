@@ -333,11 +333,14 @@ inline float getTheoreticalPeakGflops() {
         case 7: coresPerSM = 64; break;   // Volta (7.0), Turing (7.5)
         case 8: coresPerSM = (prop.minor == 0) ? 64 : 128; break; // A100=64, others=128
         case 9: coresPerSM = 128; break;  // Hopper
+        case 12: coresPerSM = 128; break; // Blackwell consumer
         default: coresPerSM = 64;
     }
 
-    // clockRate is in kHz → convert to GHz
-    float clockGHz = prop.clockRate / 1e6f;
+    int clockRateKHz = 0;
+    CUDA_CHECK(cudaDeviceGetAttribute(&clockRateKHz, cudaDevAttrClockRate, device));
+    // cudaDevAttrClockRate is in kHz → convert to GHz
+    float clockGHz = clockRateKHz / 1e6f;
     // Peak GFLOPS = SMs × cores × 2 (FMA) × clock (GHz)
     float peakGflops = prop.multiProcessorCount * coresPerSM * 2.0f * clockGHz;
 
@@ -356,9 +359,11 @@ inline float getTheoreticalPeakBandwidth() {
     cudaDeviceProp prop;
     CUDA_CHECK(cudaGetDeviceProperties(&prop, device));
 
-    // memoryClockRate is in kHz, memoryBusWidth in bits
+    int memoryClockRateKHz = 0;
+    CUDA_CHECK(cudaDeviceGetAttribute(&memoryClockRateKHz, cudaDevAttrMemoryClockRate, device));
+    // memory clock is in kHz, memoryBusWidth in bits
     // Effective bandwidth = memClk (Hz) × busWidth (bytes) × 2 (DDR) / 1e9
-    float memClockHz = prop.memoryClockRate * 1e3f;
+    float memClockHz = memoryClockRateKHz * 1e3f;
     float busWidthBytes = prop.memoryBusWidth / 8.0f;
     float peakBandwidth = memClockHz * busWidthBytes * 2.0f / 1e9f;
 

@@ -4,7 +4,7 @@
 
 cuda-foundations is a teaching repository for CUDA kernel engineering. It starts with a correct SGEMM, optimizes the same kernel step by step, and then reuses those ideas in a small operator library and inference-oriented examples.
 
-The repository is **stable**: the four modules are complete and only correctness fixes or teaching refinements are expected. On the recorded test machine (RTX 3060 Laptop, sm_86, CUDA 12.0, 2026-08-23), `ctest --preset default` passed 261/261 tests.
+The repository is **stable**: the four modules are complete and only correctness fixes or teaching refinements are expected. On the recorded test machine (RTX 3060 Laptop, sm_86, CUDA 12.0, 2026-08-23), `ctest --preset default` passed 261/261 tests. A newer local lane (RTX 5070 Ti, sm_120, CUDA 13.3, 2026-12-22) passed 262/262 tests.
 
 ## What is inside
 
@@ -74,10 +74,12 @@ The root CMake graph covers all four modules, `common/`, and `examples/`. GitHub
 
 | Component | Minimum | Recommended |
 |-----------|---------|-------------|
-| CUDA Toolkit | 12.0 | 12.x |
+| CUDA Toolkit | 12.0 | 12.x / 13.x |
 | CMake | 3.20 | 3.24+ |
 | Compiler | GCC 9 / Clang 10 | GCC 11+ |
-| GPU | Volta (sm_70) | Ampere / Ada / Hopper |
+| GPU | Volta (sm_70) | Ampere / Ada / Hopper / Blackwell |
+
+CUDA 13 removed offline compilation for Volta and earlier GPUs. Volta builds remain a CUDA 12.x path through the explicit `volta` preset; CUDA 13 default presets start at Turing (sm_75).
 
 ## References
 
