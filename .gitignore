@@ -47,9 +47,11 @@ dist/
 *.bin
 *.dat
 *.weights
+!docs/**/benchmarks/data/**/*.csv
 
 # Logs
 *.log
+!docs/**/benchmarks/data/**/*.log
 
 # OS
 .DS_Store
