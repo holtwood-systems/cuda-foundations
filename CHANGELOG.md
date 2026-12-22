@@ -94,5 +94,5 @@ The repository keeps a lightweight changelog focused on release-level milestones
 - root CMake build for shared modules plus a standalone Makefile flow for `01-sgemm-tutorial`
 - documentation set for installation, troubleshooting, coding style, and module-level deep dives
 
-[Unreleased]: https://github.com/open-infra-ai/cuda-foundations/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/aicl-lab/cuda-foundations/releases/tag/v1.0.0
+[Unreleased]: https://github.com/holtwood-systems/cuda-foundations/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/holtwood-systems/cuda-foundations/releases/tag/v1.0.0
