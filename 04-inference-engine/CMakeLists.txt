@@ -10,10 +10,16 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CUDA_STANDARD 17)
 set(CMAKE_CUDA_STANDARD_REQUIRED ON)
 
-# CUDA architecture (adjust for your GPU) Supported: 70, 75, 80, 86, 87, 88, 89,
-# 90
+# CUDA architecture (adjust for your GPU). CUDA 13 removes pre-Turing offline
+# compilation; use CUDA 12.x when explicitly targeting Volta.
 if(NOT DEFINED CMAKE_CUDA_ARCHITECTURES)
-  set(CMAKE_CUDA_ARCHITECTURES 70 75 80 86)
+  if(CMAKE_CUDA_COMPILER_VERSION VERSION_GREATER_EQUAL "13.0")
+    set(_mini_inference_default_archs 75 80 86)
+  else()
+    set(_mini_inference_default_archs 70 75 80 86)
+  endif()
+  set(CMAKE_CUDA_ARCHITECTURES ${_mini_inference_default_archs})
+  unset(_mini_inference_default_archs)
 endif()
 
 # Find CUDA

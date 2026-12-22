@@ -50,9 +50,15 @@ set(CMAKE_CUDA_STANDARD_REQUIRED ON)
 
 # CUDA architectures - support from Volta to Blackwell
 if(NOT DEFINED CMAKE_CUDA_ARCHITECTURES)
+  if(CMAKE_CUDA_COMPILER_VERSION VERSION_GREATER_EQUAL "13.0")
+    set(_tensorcraft_default_archs "75;80;86")
+  else()
+    set(_tensorcraft_default_archs "70;75;80;86")
+  endif()
   set(CMAKE_CUDA_ARCHITECTURES
-      "70;75;80;86"
+      "${_tensorcraft_default_archs}"
       CACHE STRING "CUDA architectures")
+  unset(_tensorcraft_default_archs)
 endif()
 
 # Feature detection based on CUDA version

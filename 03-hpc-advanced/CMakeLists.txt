@@ -21,9 +21,15 @@ find_package(CUDAToolkit REQUIRED)
 
 # Auto-detect GPU architecture
 if(NOT DEFINED CMAKE_CUDA_ARCHITECTURES)
+  if(CMAKE_CUDA_COMPILER_VERSION VERSION_GREATER_EQUAL "13.0")
+    set(_hpc_default_archs "75;80;86")
+  else()
+    set(_hpc_default_archs "70;80;86")
+  endif()
   set(CMAKE_CUDA_ARCHITECTURES
-      "70;80;86"
+      "${_hpc_default_archs}"
       CACHE STRING "CUDA architectures" FORCE)
+  unset(_hpc_default_archs)
   message(
     STATUS
       "CMAKE_CUDA_ARCHITECTURES not set, defaulting to: ${CMAKE_CUDA_ARCHITECTURES}"
